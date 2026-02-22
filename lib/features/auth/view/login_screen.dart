@@ -28,6 +28,7 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     return BlocProvider<LoginCubit>(
       create: (context) => LoginCubit(),
+      
       child: Scaffold(
         body: SingleChildScrollView(
           child: Column(
