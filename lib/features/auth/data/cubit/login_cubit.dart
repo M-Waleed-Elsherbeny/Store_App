@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:store_app/core/constants/api_constants.dart';
 import 'package:store_app/core/services/dio_service.dart';
-import 'package:store_app/features/auth/cubit/login_states.dart';
+import 'package:store_app/features/auth/data/cubit/login_states.dart';
 
 class LoginCubit extends Cubit<LoginState> {
   LoginCubit() : super(LoginInitialState());

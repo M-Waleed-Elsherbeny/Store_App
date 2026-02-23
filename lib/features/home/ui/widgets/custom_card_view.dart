@@ -4,48 +4,56 @@ import 'package:store_app/core/widgets/custom_text.dart';
 import 'package:store_app/core/widgets/spacer.dart';
 
 class CustomCardView extends StatelessWidget {
-  const CustomCardView({super.key});
-   
+  const CustomCardView(
+      {super.key,
+      required this.title,
+      required this.description,
+      required this.imageUrl,
+      required this.price});
+  final String title, description, imageUrl, price;
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      margin: const EdgeInsets.all(8),
-      elevation: 10,
-      shadowColor: AppColors.kPrimaryColor,
-      surfaceTintColor: AppColors.kSecondaryColor,
-      color: AppColors.kWhiteColor,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 15),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Center(
-              child: Icon(
-                Icons.shopping_bag,
-                size: 50,
-                color: AppColors.kPrimaryColor,
-              ),
-            ),
-            heightSpacer(10),
-            CustomText(
-              title: 'Product Title',
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 5, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+        color: AppColors.kWhiteColor,
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.kPrimaryColor,
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Center(
+              child: Image.network(
+            imageUrl,
+            width: double.infinity,
+            height: 150,
+            fit: BoxFit.cover,
+          )),
+          heightSpacer(10),
+          CustomText(
+            title: title,
+            maxLines: 2,
+            style: AppTextStyle.textPrimary14Bold,
+          ),
+          heightSpacer(10),
+          CustomText(
+              title: description,
+              maxLines: 2,
               style: AppTextStyle.textBlack16W500
-            ),
-            heightSpacer(10),
-            CustomText(
-              title: 'Product desc',
-              style: AppTextStyle.textBlack16W500
-            ),
-            CustomText(
-              title: '\$ 100',
-              style: AppTextStyle.textPrimary16W500
-            ),
-          ],
-        ),
+                  .copyWith(fontSize: 10, fontWeight: FontWeight.normal)),
+          heightSpacer(20),
+          CustomText(title: '\$ $price', style: AppTextStyle.textPrimary16W500),
+        ],
       ),
     );
-    
   }
 }
