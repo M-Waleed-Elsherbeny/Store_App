@@ -1,8 +1,7 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:store_app/core/assets/app_assets.dart';
+import 'package:store_app/core/routes/app_route_path.dart';
 import 'package:store_app/core/styles/app_colors.dart';
 import 'package:store_app/core/widgets/custom_text.dart';
 import 'package:store_app/core/widgets/spacer.dart';
@@ -60,7 +59,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         );
                       } else if (state is LoginSuccessState) {
-                        log("Login Success");
+                        Navigator.pushReplacementNamed(
+                            context, AppRoutePath.homeScreen);
                       }
                     },
                     builder: (context, state) {
@@ -113,9 +113,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                   onTap: () {
                                     if (formKey.currentState!.validate()) {
                                       context.read<LoginCubit>().login(
-                                        username: emailController.text,
-                                        password: passwordController.text,
-                                      );
+                                            username: emailController.text,
+                                            password: passwordController.text,
+                                          );
                                     }
                                   },
                                 ),
