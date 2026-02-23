@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:store_app/features/auth/view/login_screen.dart';
+import 'package:store_app/core/routes/app_route_config.dart';
+import 'package:store_app/core/routes/app_route_path.dart';
 
 void main() {
   runApp(const MyApp());
@@ -19,8 +20,8 @@ class MyApp extends StatelessWidget {
         fontFamily: GoogleFonts.inter().fontFamily,
         scaffoldBackgroundColor: Colors.white,
       ),
-      home: LoginScreen(),
+      initialRoute: AppRoutePath.homeScreen,
+      onGenerateRoute: AppRouteConfig().onGenerateRoute,
     );
   }
 }
-
