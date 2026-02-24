@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:store_app/core/styles/app_colors.dart';
 import 'package:store_app/features/home/data/cubit/products_cubit.dart';
 import 'package:store_app/features/home/data/cubit/products_state.dart';
+import 'package:store_app/features/home/data/models/products_model.dart';
 import 'package:store_app/features/home/ui/widgets/custom_card_view.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -10,7 +11,8 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ProductsCubit productsCubit = ProductsCubit();
+    final List<ProductsModel> products =
+        context.watch<ProductsCubit>().products;
     return Scaffold(
       body: SafeArea(
         child: BlocConsumer<ProductsCubit, ProductsState>(
@@ -30,30 +32,30 @@ class HomeScreen extends StatelessWidget {
                     color: AppColors.kPrimaryColor,
                   ),
                 )
-              : Column(
-                  children: [
-                    Expanded(
-                      child: GridView.builder(
-                          itemCount: productsCubit.products.length,
-                          gridDelegate:
-                              SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 2,
-                            childAspectRatio: 0.9,
-                            mainAxisExtent: 350,
-                          ),
-                          itemBuilder: (context, index) {
-                            return CustomCardView(
-                              title: productsCubit.products[index].title,
-                              description:
-                                  productsCubit.products[index].description,
-                              imageUrl: productsCubit.products[index].imageUrl,
-                              price: productsCubit.products[index].price
-                                  .toString(),
-                            );
-                          }),
-                    ),
-                  ],
-                );
+              : products.isEmpty
+                  ? const Center(child: Text("No products"))
+                  : Column(
+                      children: [
+                        Expanded(
+                          child: GridView.builder(
+                              itemCount: products.length,
+                              gridDelegate:
+                                  SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 2,
+                                childAspectRatio: 0.75,
+                                mainAxisExtent: 350,
+                              ),
+                              itemBuilder: (context, index) {
+                                return CustomCardView(
+                                  title: products[index].title,
+                                  description: products[index].description,
+                                  imageUrl: products[index].imageUrl,
+                                  price: products[index].price.toString(),
+                                );
+                              }),
+                        ),
+                      ],
+                    );
         }),
       ),
     );

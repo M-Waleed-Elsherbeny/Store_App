@@ -1,5 +1,6 @@
 class ProductsModel {
-  final String id, title, description, imageUrl;
+  final int id;
+  final String title, description, imageUrl;
   final num price;
 
   ProductsModel({
