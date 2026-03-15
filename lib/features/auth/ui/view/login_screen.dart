@@ -5,8 +5,8 @@ import 'package:store_app/core/routes/app_route_path.dart';
 import 'package:store_app/core/styles/app_colors.dart';
 import 'package:store_app/core/widgets/custom_text.dart';
 import 'package:store_app/core/widgets/spacer.dart';
-import 'package:store_app/features/auth/data/cubit/login_cubit.dart';
-import 'package:store_app/features/auth/data/cubit/login_states.dart';
+import 'package:store_app/features/auth/ui/cubit/login_cubit.dart';
+import 'package:store_app/features/auth/ui/cubit/login_states.dart';
 import 'package:store_app/features/auth/ui/widgets/custom_login_button.dart';
 import 'package:store_app/features/auth/ui/widgets/custom_text_form_field.dart';
 
@@ -26,48 +26,57 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            Image.asset(AppAssets.loginHead, width: double.infinity),
-            heightSpacer(20),
-            CustomText(
-              title: "Welcome Back!",
-              style: AppTextStyle.textPrimary30Bold,
-            ),
-            CustomText(
-              title: "Login to your account",
-              style: AppTextStyle.textBlack16W500,
-            ),
-            heightSpacer(20),
-            Image.asset(AppAssets.loginLogo, height: 200),
-            heightSpacer(20),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-              child: Form(
-                key: formKey,
-                child: BlocConsumer<LoginCubit, LoginState>(
-                  listener: (context, state) {
-                    if (state is LoginErrorState) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(state.errorMsg),
-                          backgroundColor: Colors.red,
+      body: Column(
+        children: [
+          Image.asset(AppAssets.loginHead, width: double.infinity),
+          heightSpacer(20),
+          CustomText(
+            title: "Welcome Back!",
+            style: AppTextStyle.textPrimary30Bold,
+          ),
+          CustomText(
+            title: "Login to your account",
+            style: AppTextStyle.textBlack16W500,
+          ),
+          heightSpacer(20),
+          Image.asset(AppAssets.loginLogo, height: 200),
+          heightSpacer(20),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: BlocConsumer<LoginCubit, LoginState>(
+              listener: (context, state) {
+                if (state is LoginErrorState) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(state.errorMsg),
+                      backgroundColor: Colors.red,
+                    ),
+                  );
+                } else if (state is LoginSuccessState) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        "Login successfully",
+                        style: AppTextStyle.textWhite20Bold,
+                      ),
+                      backgroundColor: AppColors.kPrimaryColor,
+                    ),
+                  );
+                  Navigator.pushReplacementNamed(
+                      context, AppRoutePath.homeScreen);
+                }
+              },
+              builder: (context, state) {
+                return state is LoginLoadingState
+                    ? Center(
+                        child: CircularProgressIndicator(
+                          color: AppColors.kPrimaryColor,
                         ),
-                      );
-                    } else if (state is LoginSuccessState) {
-                      Navigator.pushReplacementNamed(
-                          context, AppRoutePath.homeScreen);
-                    }
-                  },
-                  builder: (context, state) {
-                    return state is LoginLoadingState
-                        ? Center(
-                            child: CircularProgressIndicator(
-                              color: AppColors.kPrimaryColor,
-                            ),
-                          )
-                        : Column(
+                      )
+                    : SingleChildScrollView(
+                      child: Form(
+                        key: formKey,
+                        child: Column(
                             children: [
                               CustomTextFormField(
                                 controller: emailController,
@@ -131,13 +140,13 @@ class _LoginScreenState extends State<LoginScreen> {
                                 ],
                               ),
                             ],
-                          );
-                  },
-                ),
-              ),
+                          ),
+                      ),
+                    );
+              },
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
