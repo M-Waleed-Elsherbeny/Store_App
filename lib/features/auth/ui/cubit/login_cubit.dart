@@ -1,18 +1,16 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:store_app/core/constants/api_constants.dart';
-import 'package:store_app/core/services/dio_service.dart';
-import 'package:store_app/features/auth/data/cubit/login_states.dart';
+import 'package:store_app/features/auth/ui/cubit/login_states.dart';
+import 'package:store_app/features/auth/data/repo/auth_repo.dart';
 
 class LoginCubit extends Cubit<LoginState> {
-  LoginCubit() : super(LoginInitialState());
-  DioService dioService = DioService();
+  final AuthRepo authRepo;
+  LoginCubit(this.authRepo) : super(LoginInitialState());
 
   Future<void> login({required String username, required String password}) async {
     emit(LoginLoadingState());
     try {
-      final response = await dioService.post(
-        endpoint: ApiConstants.loginEndpoint,
-        data: {"username": username, "password": password},
+      final response = await authRepo.login(
+        username: username, password: password,
       );
       if (response.statusCode == 200) {
         emit(LoginSuccessState());

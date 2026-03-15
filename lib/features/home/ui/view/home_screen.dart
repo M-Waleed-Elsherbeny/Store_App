@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:store_app/core/styles/app_colors.dart';
-import 'package:store_app/features/home/data/cubit/products_cubit.dart';
-import 'package:store_app/features/home/data/cubit/products_state.dart';
-import 'package:store_app/features/home/data/models/products_model.dart';
+import 'package:store_app/features/home/ui/cubit/products_cubit.dart';
+import 'package:store_app/features/home/ui/cubit/products_state.dart';
 import 'package:store_app/features/home/ui/widgets/custom_card_view.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -11,8 +10,6 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final List<ProductsModel> products =
-        context.watch<ProductsCubit>().products;
     return Scaffold(
       body: SafeArea(
         child: BlocConsumer<ProductsCubit, ProductsState>(
@@ -32,13 +29,12 @@ class HomeScreen extends StatelessWidget {
                     color: AppColors.kPrimaryColor,
                   ),
                 )
-              : products.isEmpty
-                  ? const Center(child: Text("No products"))
-                  : Column(
+              : state is GetAllProductsSuccess && state.products.isNotEmpty ?
+                   Column(
                       children: [
                         Expanded(
                           child: GridView.builder(
-                              itemCount: products.length,
+                              itemCount: state.products.length,
                               gridDelegate:
                                   SliverGridDelegateWithFixedCrossAxisCount(
                                 crossAxisCount: 2,
@@ -47,15 +43,16 @@ class HomeScreen extends StatelessWidget {
                               ),
                               itemBuilder: (context, index) {
                                 return CustomCardView(
-                                  title: products[index].title,
-                                  description: products[index].description,
-                                  imageUrl: products[index].imageUrl,
-                                  price: products[index].price.toString(),
+                                  title: state.products[index].title,
+                                  description: state.products[index].description,
+                                  imageUrl: state.products[index].imageUrl,
+                                  price: state.products[index].price.toString(),
                                 );
                               }),
                         ),
                       ],
-                    );
+                    ) : const Center(child: Text("No products"))
+                  ;
         }),
       ),
     );
